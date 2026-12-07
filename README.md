@@ -6,21 +6,23 @@ Steam Deck. Download the `.pd2` files from the [latest release](../../releases/l
 
 | Handler | Game | Joining |
 |---|---|---|
-| CoD BO1 Zombies | Black Ops (t5sp) | Host: Zombies > Online > Private Match > Start Match. The others join automatically\* |
-| CoD BO2 Zombies | Black Ops II (t6zm) | Host: Online > create the lobby and start. The others join automatically\* |
-| CoD BO2 MP | Black Ops II (t6mp) | Host: Online > create the lobby and start. The others join automatically\* |
-| CoD WaW Zombies | World at War (t4sp) | Host a private Co-op game; the others open the console and type `connect :28960` |
+| CoD BO1 Zombies | Black Ops (t5sp) | Host: Zombies > Online > Private Match > Start Match |
+| CoD BO2 Zombies | Black Ops II (t6zm) | Host: Online > create the lobby and start |
+| CoD BO2 MP | Black Ops II (t6mp) | Host: Online > create the lobby and start |
+| CoD WaW Zombies | World at War (t4sp) | Host: start a private Co-op game |
 
-\* BO1 and BO2 can't join another local instance from their menus, so **run [`partydeck-autojoin`](partydeck-autojoin)
-alongside PartyDeck** (start it before or after, it exits with PartyDeck). When one instance starts a match it connects
-the others to it. In Zombies the match also waits until every instance is in (MIN PLAYERS = instance count), and in BO2
-Zombies players who join during round 1 spawn instead of spectating.
+The other instances join automatically: these games can't join another local instance from their menus, so each
+handler runs a small script beside the game (`partydeck-autojoin.sh`, started by `Plutonium/partydeck.bat`) that
+connects it to whichever instance starts a match. In Zombies:
 
-```sh
-curl -fsSLo ~/.local/bin/partydeck-autojoin https://raw.githubusercontent.com/RyanAHayden/partydeck-handlers/main/partydeck-autojoin
-chmod +x ~/.local/bin/partydeck-autojoin
-partydeck-autojoin &   # then start PartyDeck
-```
+- the match waits until every instance is in (MIN PLAYERS = instance count); in BO2, players who join during round 1
+  spawn instead of spectating;
+- BO1 and BO2: at game over, the host's screen offers RESTART (A, same map) or MENU (X).
+
+The handlers also hide Plutonium's watermark and run each instance with vsync off and a 120 fps cap. On a 60 Hz
+screen such as the Steam Deck's, change `com_maxfps 120` in the handler's arguments to 60.
+
+The separate `partydeck-autojoin` script from the first release is no longer needed: stop it if you still run it.
 
 ## Notes
 
